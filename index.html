@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c30">
+  <meta name="description" content="A cozy, private-on-this-device Secret Santa gift exchange.">
+  <title>Evergreen — Secret Santa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Evergreen Secret Santa home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>evergreen<span class="brand-dot">.</span></span>
+      </a>
+      <div class="header-note"><span aria-hidden="true">✦</span> A little holiday magic, shared</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">★</span> THE GIFT OF GIVING</p>
+          <h1 id="page-title">Make someone’s<br><span>season brighter.</span></h1>
+          <p class="hero-description">Gather your favorite people, draw a name, and let the merry-making begin.</p>
+          <div class="holiday-countdown">
+            <span class="countdown-icon" aria-hidden="true">❄</span>
+            <span id="holiday-countdown">Loading a little holiday cheer…</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <span class="art-sparkle sparkle-one">✦</span>
+          <span class="art-sparkle sparkle-two">✧</span>
+          <span class="art-sparkle sparkle-three">✦</span>
+          <div class="tree">
+            <svg viewBox="0 0 180 230" role="presentation">
+              <path d="M88 13 52 69h20L37 111h27L24 158h53v48h25v-48h54l-40-47h27l-35-42h21z" fill="#28745a"/>
+              <path d="m88 13-9 15h18z" fill="#e1b45c"/>
+              <path d="M77 205h25v16H77z" fill="#8b583a"/>
+              <circle cx="68" cy="91" r="5" fill="#e4b85e"/>
+              <circle cx="111" cy="119" r="5" fill="#d86a58"/>
+              <circle cx="80" cy="151" r="5" fill="#f3e8ce"/>
+              <circle cx="116" cy="169" r="4" fill="#e4b85e"/>
+            </svg>
+          </div>
+          <div class="gift gift-red"><span>✦</span></div>
+          <div class="gift gift-gold"><span>✧</span></div>
+          <div class="hero-santa">🎅</div>
+        </div>
+        <div class="hero-bottom-line" aria-hidden="true"></div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">LET’S GET THE LIST READY</p>
+          <h2>Your holiday exchange</h2>
+        </div>
+        <div class="participant-counter" aria-live="polite">
+          <span class="counter-icon" aria-hidden="true">♟</span>
+          <span><strong id="participant-count">0</strong> <span id="participant-label">people</span></span>
+        </div>
+      </div>
+
+      <div class="exchange-grid">
+        <section class="card participants-card" aria-labelledby="participants-heading">
+          <div class="card-heading">
+            <div class="step-badge">01</div>
+            <div>
+              <h3 id="participants-heading">Add your people</h3>
+              <p>Every great exchange starts with a good list.</p>
+            </div>
+          </div>
+
+          <form class="add-form" id="participant-form">
+            <label class="sr-only" for="participant-name">Participant name</label>
+            <input id="participant-name" name="participant" type="text" maxlength="60" autocomplete="off" placeholder="Type a name…" required>
+            <button class="button button-green add-button" type="submit"><span aria-hidden="true">＋</span> Add name</button>
+          </form>
+
+          <div class="participant-search" hidden>
+            <label for="participant-search">Find someone on your list</label>
+            <input id="participant-search" type="search" autocomplete="off" placeholder="Search participants…">
+            <p class="search-hint" id="participant-search-summary" aria-live="polite"></p>
+          </div>
+          <ul class="participant-list" id="participant-list" aria-label="Participants"></ul>
+          <p class="empty-list" id="empty-list">Your list is waiting for its first name <span aria-hidden="true">🎁</span></p>
+          <p class="empty-list no-search-matches" id="no-participant-matches" hidden>No participants match that search.</p>
+
+          <div class="list-footer">
+            <p class="list-hint" id="list-hint"><span aria-hidden="true">✦</span> Add at least 2 people to draw names.</p>
+            <button class="button button-outline" id="reset-button" type="button" disabled><span aria-hidden="true">↻</span> Reset</button>
+          </div>
+
+          <button class="button button-red generate-button" id="generate-button" type="button" disabled>
+            <span aria-hidden="true">✦</span> Generate Secret Santa <span aria-hidden="true">→</span>
+          </button>
+          <p class="generate-note" id="generate-note">Your list needs at least two people before the draw.</p>
+        </section>
+
+        <aside class="card keepsake-card" aria-labelledby="keepsake-heading">
+          <div class="keepsake-top">
+            <span class="keepsake-icon" aria-hidden="true">❄</span>
+            <span class="keepsake-label">A LITTLE REMINDER</span>
+          </div>
+          <h3 id="keepsake-heading">It’s not the gift.<br>It’s the thought.</h3>
+          <p>Keep it kind, keep it cozy, and remember: the best surprises come from the heart.</p>
+          <div class="keepsake-divider"><span>✦</span><span>✦</span><span>✦</span></div>
+          <p class="keepsake-signoff">Happy gifting, friends <span aria-hidden="true">♥</span></p>
+          <div class="keepsake-gifts" aria-hidden="true"><span>🎁</span><span>🎄</span><span>🎁</span></div>
+        </aside>
+      </div>
+
+      <section class="card reveal-section" id="reveal-section" aria-labelledby="reveal-heading" hidden>
+        <div class="reveal-intro">
+          <div class="step-badge step-badge-gold">02</div>
+          <div>
+            <p class="eyebrow eyebrow-dark">THE MOMENT OF MYSTERY</p>
+            <h2 id="reveal-heading">Ready to meet your Secret Santa match?</h2>
+            <p>Choose your name, then reveal your one special person.</p>
+          </div>
+        </div>
+        <div class="reveal-controls">
+          <div class="select-wrap">
+            <label for="reveal-search">Search for your name</label>
+            <input id="reveal-search" type="search" autocomplete="off" placeholder="Start typing a name…">
+            <p class="search-hint" id="reveal-search-hint" aria-live="polite">Type a few letters to find your name.</p>
+            <label class="matching-name-label" for="reveal-participant">Matching names</label>
+            <select id="reveal-participant">
+              <option value="">Search to find a participant…</option>
+            </select>
+          </div>
+          <button class="button button-green reveal-button" id="reveal-button" type="button" disabled>
+            <span aria-hidden="true">🎁</span> Reveal my person
+          </button>
+        </div>
+        <p class="reveal-complete" id="reveal-complete" hidden>Everyone has revealed their match. Happy gifting! <span aria-hidden="true">🎄</span></p>
+        <div class="reveal-result" id="reveal-result" aria-live="polite" hidden>
+          <div class="result-gift" aria-hidden="true"><span class="gift-box">🎁</span><span class="gift-rays">✦　✧　✦</span></div>
+          <p class="result-kicker">YOUR CHRISTMAS GIFT GOES TO</p>
+          <p class="result-name" id="result-name"></p>
+          <button class="button button-outline hide-result-button" id="hide-result-button" type="button">Hide my result</button>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">🔒</span> After a reveal, that participant is removed from the name selector, even after refresh. For a private reveal, pass the device to each person one at a time. This browser-only version is for a shared trusted device; localStorage is not secure for private reveals across different devices.</p>
+      </section>
+
+      <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Made for the magic of giving</span><span aria-hidden="true">✦</span><span>Evergreen Secret Santa</span>
+    </footer>
+  </div>
+
+  <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="reset-dialog-title">
+    <form method="dialog">
+      <div class="dialog-icon" aria-hidden="true">🎄</div>
+      <h2 id="reset-dialog-title">Start a fresh exchange?</h2>
+      <p>This clears your participant list and Secret Santa draw from this browser.</p>
+      <div class="dialog-actions">
+        <button class="button button-outline" value="cancel">Keep my list</button>
+        <button class="button button-red" id="confirm-reset-button" value="confirm">Yes, reset</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
